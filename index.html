@@ -18,19 +18,19 @@
       <div class="project-title-block">
         <span class="firm-tag">STUDIO ARSITEKTUR & PERENCANAAN</span>
         <h1 class="project-name">Pondok Kebun & Masterplan Kawasan 75 × 18 m</h1>
-        <span class="project-meta">Lokasi: Pal 13 Pontianak | Luas Lahan: 1.350 m² | Target Mulai: Desember 2026</span>
+        <span class="project-meta">Lokasi: Pal 13 Pontianak | Luas Lahan: 1.350 m²</span>
       </div>
     </div>
     
     <nav class="arch-nav">
       <button class="nav-btn active" data-tab="tab-3d">
-        <i class="fa-solid fa-cube"></i> Model 3D & Video Tour
+        <i class="fa-solid fa-cube"></i> Model 3D
       </button>
       <button class="nav-btn" data-tab="tab-drawings">
         <i class="fa-solid fa-compass-drafting"></i> Gambar Kerja 2D
       </button>
       <button class="nav-btn" data-tab="tab-rab">
-        <i class="fa-solid fa-table-list"></i> RAB & BoQ (Desember 2026)
+        <i class="fa-solid fa-table-list"></i> RAB & BoQ
       </button>
       <button class="nav-btn" data-tab="tab-specs">
         <i class="fa-solid fa-circle-nodes"></i> Spesifikasi Teknis
@@ -50,7 +50,7 @@
         <!-- 3D Canvas -->
         <div id="canvas-container"></div>
 
-        <!-- Left Minimalist Camera Toolbar -->
+        <!-- Left Minimalist Camera Toolbar (Horizontal Chips on Mobile) -->
         <div class="arch-camera-toolbar">
           <div class="toolbar-heading">SUDUT PANDANG (VIEW)</div>
           <div class="btn-list">
@@ -74,13 +74,15 @@
             </button>
           </div>
 
-          <div class="toolbar-heading" style="margin-top: 14px;">KONTROL STRUKTUR</div>
-          <button class="action-btn" id="btn-explode">
-            <i class="fa-solid fa-arrows-up-down"></i> Exploded View (Bongkar Lantai)
-          </button>
-          <button class="action-btn" id="btn-reset-cam">
-            <i class="fa-solid fa-rotate-left"></i> Reset Posisi Kamera
-          </button>
+          <div class="desktop-only-controls">
+            <div class="toolbar-heading" style="margin-top: 12px;">KONTROL STRUKTUR</div>
+            <button class="action-btn" id="btn-explode">
+              <i class="fa-solid fa-arrows-up-down"></i> Exploded View (Bongkar Lantai)
+            </button>
+            <button class="action-btn" id="btn-reset-cam">
+              <i class="fa-solid fa-rotate-left"></i> Reset Posisi Kamera
+            </button>
+          </div>
         </div>
 
         <!-- Info Callout on Click -->
@@ -92,7 +94,7 @@
           <p id="info-desc">Deskripsi komponen.</p>
         </div>
 
-        <!-- Minimalist Video Tour Controller -->
+        <!-- Desktop Video Tour Controller (Hidden on Mobile) -->
         <div class="arch-video-bar">
           <div class="video-top-row">
             <span class="video-label"><i class="fa-solid fa-video"></i> Tur Video 3D (Drone Walkthrough)</span>
@@ -249,7 +251,7 @@
               <text x="470" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">30.0 m (Area Tengah)</text>
 
               <line x1="650" y1="305" x2="950" y2="305" stroke="#94a3b8" stroke-width="1"/>
-              <text x="800" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">25.0 m (Area Belakang - Des 2026)</text>
+              <text x="800" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">25.0 m (Area Belakang)</text>
 
               <!-- Total Dimension -->
               <line x1="50" y1="25" x2="950" y2="25" stroke="#0284c7" stroke-width="1.5"/>
@@ -267,7 +269,7 @@
             </div>
             <div class="kop-center">
               <h3>SITE PLAN DETAIL AREA PONDOK KEBUN (25 × 18 M)</h3>
-              <span>SKALA 1 : 100 | TARGET MULAI: DESEMBER 2026</span>
+              <span>SKALA 1 : 100 | STATUS: PERENCANAAN TERPADU</span>
             </div>
             <div class="kop-right">
               <b>LEMBAR:</b> ARS-02<br>
@@ -551,7 +553,7 @@
       <div class="content-container">
         <div class="rab-header-block">
           <h2>Rencana Anggaran Biaya (RAB): Pondok Kebun & Kawasan Pertanian</h2>
-          <p>Standar Harga Satuan Pekerjaan (AHSP) Pontianak / Pal 13 Kalimantan Barat (Struktur Cerucuk Galam, Beton Bertulang, Kayu Konstruksi, Utilitas Agro — Rencana Bangun: Desember 2026).</p>
+          <p>Standar Harga Satuan Pekerjaan (AHSP) Pontianak / Pal 13 Kalimantan Barat (Struktur Cerucuk Galam, Beton Bertulang, Kayu Konstruksi, Utilitas Agro).</p>
         </div>
 
         <div class="rab-table-wrapper">
@@ -611,7 +613,7 @@
             <div class="rekap-row"><span>Total Biaya Langsung Konstruksi (A + B)</span><span class="num">Rp 440.600.000</span></div>
             <div class="rekap-row"><span>Jasa Perencanaan Gambar Kerja & Pengawasan Berkala (3%)</span><span class="num">Rp 13.218.000</span></div>
             <div class="rekap-row"><span>Cadangan Tak Terduga / Contingency Buffer (7%)</span><span class="num">Rp 30.842.000</span></div>
-            <div class="rekap-row total-highlight"><span>ESTIMASI TOTAL ANGGARAN (DESEMBER 2026)</span><span class="num">Rp 484.660.000</span></div>
+            <div class="rekap-row total-highlight"><span>ESTIMASI TOTAL ANGGARAN</span><span class="num">Rp 484.660.000</span></div>
           </div>
         </div>
       </div>
@@ -659,7 +661,7 @@
           <div class="render-item">
             <img src="assets/pondok_kebun_3d_render_1787150605692.jpg" alt="Pondok Kebun 2 Lantai">
             <div class="render-caption">
-              <b>Pondok Kebun 5 × 6 m & Kebun Sayur (Rencana Bangun: Desember 2026)</b>
+              <b>Pondok Kebun 5 × 6 m & Kebun Sayur</b>
               <p>Struktur semi-terbuka lantai 1, kabin kayu lantai 2, greenhouse, kolam ikan, dan kursi cantilever menjorok di lantai 2.</p>
             </div>
           </div>

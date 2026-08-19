@@ -59,11 +59,11 @@ const TOUR_SUBTITLES = [
   { t: 0.0,  text: "Pintu masuk utama lahan 75 × 18 m di Pal 13 Pontianak: Gerbang Masuk Utama untuk Villa Resort Tropis Mewah." },
   { t: 0.15, text: "Area Depan (20 × 18 m): Villa Resort Mewah dengan Kolam Renang Privat, Dinding Kaca & Sunken Lounge." },
   { t: 0.30, text: "Area Tengah (30 × 18 m): Kebun Buah Produktif — Mangga, Jambu Kristal, Jeruk Pontianak & Alpukat sebagai buffer alami." },
-  { t: 0.45, text: "Area Belakang (Target Des 2026): Kawasan kebun sayur terpadu dengan 10 Raised Bed & Trellis Rambat 20 m." },
+  { t: 0.45, text: "Area Belakang: Kawasan kebun sayur terpadu dengan 10 Raised Bed & Trellis Rambat 20 m." },
   { t: 0.60, text: "Greenhouse 4 × 6 m & Kolam Ikan Terpal 3 × 4 m Bioflok yang terintegrasi dengan pemupukan organik." },
   { t: 0.75, text: "Pondok Kebun 5 × 6 m: Lantai 2 menampilkan Kamar Tidur Utama & Kursi Cantilever Menjorok (1.5 × 0.8 m) dengan view 360° kebun." },
   { t: 0.88, text: "Lantai 1 Semi-Terbuka: Dapur U dengan Dual-Sink, Kamar Karyawan, WC, Gudang Alat (1.8×1m) & Gudang Stok (1.2×1m)." },
-  { t: 0.98, text: "Masterplan terpadu 75 × 18 m Pal 13 Pontianak siap dibangun bertahap. Pondok Kebun siap mulai konstruksi Desember 2026!" }
+  { t: 0.98, text: "Masterplan terpadu 75 × 18 m Pal 13 Pontianak siap dibangun bertahap." }
 ];
 
 // Camera Presets
@@ -72,13 +72,13 @@ const CAMERA_PRESETS = {
     pos: new THREE.Vector3(26, 32, -5),
     target: new THREE.Vector3(0, 0, 0),
     title: "Masterplan Kawasan 75 × 18 m",
-    desc: "Menampilkan 3 zona: Villa Resort Depan (20m), Kebun Buah Tengah (30m), dan Pondok Kebun Belakang (25m - Target Des 2026)."
+    desc: "Menampilkan 3 zona: Villa Resort Depan (20m), Kebun Buah Tengah (30m), dan Pondok Kebun Belakang (25m)."
   },
   pondok: {
     pos: new THREE.Vector3(13, 9, 34),
     target: new THREE.Vector3(4, 3.2, 28),
     title: "Pondok Kebun 5 × 6 m (2 Lantai)",
-    desc: "Struktur hybrid beton ekspos lantai 1 dan kabin kayu lantai 2 dengan sirkulasi semi-terbuka (Target Des 2026)."
+    desc: "Struktur hybrid beton ekspos lantai 1 dan kabin kayu lantai 2 dengan sirkulasi semi-terbuka."
   },
   cantilever: {
     pos: new THREE.Vector3(-1.5, 7.5, 30.5),
@@ -303,7 +303,7 @@ function buildTerrainAndFences() {
 }
 
 /* ==========================================================================
-   AREA BELAKANG: PONDOK KEBUN 5 × 6 m (2 LANTAI) - DESEMBER 2026
+   AREA BELAKANG: PONDOK KEBUN 5 × 6 m (2 LANTAI)
    ========================================================================== */
 
 function buildPondokKebun() {

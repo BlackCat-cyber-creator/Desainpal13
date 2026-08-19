@@ -6,7 +6,7 @@ Aplikasi presentasi arsitektur interaktif berbasis WebGL (Three.js), Gambar Kerj
 
 ## 📌 Ringkasan Zonasi Kawasan
 
-1. **Area Belakang (25.0 × 18.0 m = 450 m²) — Target Mulai: Desember 2026**:
+1. **Area Belakang (25.0 × 18.0 m = 450 m²)**:
    - **Pondok Kebun 2 Lantai (5.0 × 6.0 m)**:
      - **Lantai 1**: Dapur bentuk U dengan **Dual-Sink System** (cuci piring stainless + wastafel keramik dalam khusus daging/ikan kotor & sayur bertanah), 1 kamar karyawan, 1 WC luar, 1 gudang alat (1.8 × 1.0 m), 1 gudang stok (1.2 × 1.0 m), meja makan semi-terbuka, tangga luar struktur baja/ulin.
      - **Lantai 2**: Kamar Tidur Utama (3.5 × 4.0 m), Kamar Mandi / WC Indoor (*Ensuite*), teras balkon depan, serta **Kursi Cantilever Menjorok (1.5 × 0.8 m)** di tepi kiri balkon.
@@ -23,7 +23,7 @@ Aplikasi presentasi arsitektur interaktif berbasis WebGL (Three.js), Gambar Kerj
 
 ---
 
-## 💰 Rekapitulasi RAB (Target Desember 2026)
+## 💰 Rekapitulasi RAB
 
 - **Subtotal A (Pondok Kebun 5 × 6 m, 2 Lantai)**: Rp 288.100.000
 - **Subtotal B (Kawasan Kebun & Utilitas Agro)**: Rp 152.500.000
