@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dokumen Arsitektur: Pondok Kebun & Masterplan 75×18 m (Pal 13 Pontianak)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Clean Professional Header (Format Studio Arsitektur) -->
+  <header class="arch-header">
+    <div class="header-left">
+      <div class="project-title-block">
+        <span class="firm-tag">STUDIO ARSITEKTUR & PERENCANAAN</span>
+        <h1 class="project-name">Pondok Kebun & Masterplan Kawasan 75 × 18 m</h1>
+        <span class="project-meta">Lokasi: Pal 13 Pontianak | Luas Lahan: 1.350 m² | Target Mulai: Desember 2026</span>
+      </div>
+    </div>
+    
+    <nav class="arch-nav">
+      <button class="nav-btn active" data-tab="tab-3d">
+        <i class="fa-solid fa-cube"></i> Model 3D & Video Tour
+      </button>
+      <button class="nav-btn" data-tab="tab-drawings">
+        <i class="fa-solid fa-compass-drafting"></i> Gambar Kerja 2D
+      </button>
+      <button class="nav-btn" data-tab="tab-rab">
+        <i class="fa-solid fa-table-list"></i> RAB & BoQ (Desember 2026)
+      </button>
+      <button class="nav-btn" data-tab="tab-specs">
+        <i class="fa-solid fa-circle-nodes"></i> Spesifikasi Teknis
+      </button>
+      <button class="nav-btn" data-tab="tab-gallery">
+        <i class="fa-solid fa-image"></i> Render Visual
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-wrapper">
+
+    <!-- ==================== TAB 1: 3D MODEL & VIDEO TOUR ==================== -->
+    <section id="tab-3d" class="tab-pane active">
+      <div class="viewer-3d-container">
+        <!-- 3D Canvas -->
+        <div id="canvas-container"></div>
+
+        <!-- Left Minimalist Camera Toolbar -->
+        <div class="arch-camera-toolbar">
+          <div class="toolbar-heading">SUDUT PANDANG (VIEW)</div>
+          <div class="btn-list">
+            <button class="view-btn active" data-view="masterplan">
+              <i class="fa-solid fa-layer-group"></i> Masterplan 75 × 18 m
+            </button>
+            <button class="view-btn" data-view="pondok">
+              <i class="fa-solid fa-house"></i> Pondok Kebun (5 × 6 m)
+            </button>
+            <button class="view-btn" data-view="cantilever">
+              <i class="fa-solid fa-chair"></i> Kursi Cantilever (1.5 × 0.8 m)
+            </button>
+            <button class="view-btn" data-view="kitchen">
+              <i class="fa-solid fa-sink"></i> Dapur U & Dual-Sink
+            </button>
+            <button class="view-btn" data-view="greenhouse">
+              <i class="fa-solid fa-seedling"></i> Greenhouse & Kolam Ikan
+            </button>
+            <button class="view-btn" data-view="resort">
+              <i class="fa-solid fa-hotel"></i> Villa Resort Depan
+            </button>
+          </div>
+
+          <div class="toolbar-heading" style="margin-top: 14px;">KONTROL STRUKTUR</div>
+          <button class="action-btn" id="btn-explode">
+            <i class="fa-solid fa-arrows-up-down"></i> Exploded View (Bongkar Lantai)
+          </button>
+          <button class="action-btn" id="btn-reset-cam">
+            <i class="fa-solid fa-rotate-left"></i> Reset Posisi Kamera
+          </button>
+        </div>
+
+        <!-- Info Callout on Click -->
+        <div class="arch-info-panel" id="info-panel" style="display: none;">
+          <div class="info-head">
+            <span id="info-title">Detail Komponen</span>
+            <button class="close-info" id="btn-close-info">&times;</button>
+          </div>
+          <p id="info-desc">Deskripsi komponen.</p>
+        </div>
+
+        <!-- Minimalist Video Tour Controller -->
+        <div class="arch-video-bar">
+          <div class="video-top-row">
+            <span class="video-label"><i class="fa-solid fa-video"></i> Tur Video 3D (Drone Walkthrough)</span>
+            <span class="video-timer" id="tour-time">00:00 / 00:50</span>
+          </div>
+
+          <div class="video-caption" id="tour-caption">
+            Tekan tombol Play untuk memulai tur animasi 3D mengelilingi seluruh kawasan 75 × 18 m.
+          </div>
+
+          <div class="video-controls-row">
+            <button class="v-btn" id="btn-play-tour" title="Play / Pause">
+              <i class="fa-solid fa-play" id="play-icon"></i>
+            </button>
+            <button class="v-btn" id="btn-reset-tour" title="Mulai dari awal">
+              <i class="fa-solid fa-backward-step"></i>
+            </button>
+            <input type="range" class="tour-slider" id="tour-slider" min="0" max="100" value="0" step="0.1">
+            <div class="lighting-group">
+              <button class="light-toggle active" data-light="day" title="Siang Hari">
+                <i class="fa-solid fa-sun"></i> Siang
+              </button>
+              <button class="light-toggle" data-light="sunset" title="Golden Hour Sore">
+                <i class="fa-solid fa-cloud-sun"></i> Sore
+              </button>
+              <button class="light-toggle" data-light="night" title="Malam Hari">
+                <i class="fa-solid fa-moon"></i> Malam
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: GAMBAR KERJA 2D (BLUEPRINTS) ==================== -->
+    <section id="tab-drawings" class="tab-pane">
+      <div class="content-container">
+        <!-- Sub navigation for architectural drawings -->
+        <div class="drawing-subnav">
+          <button class="subnav-btn active" data-dwg="master">Lembar 01: Masterplan Kawasan 75 × 18 m</button>
+          <button class="subnav-btn" data-dwg="phase1">Lembar 02: Site Plan Pondok & Kebun (25 × 18 m)</button>
+          <button class="subnav-btn" data-dwg="lt1">Lembar 03: Denah Lantai 1 Pondok (5 × 6 m)</button>
+          <button class="subnav-btn" data-dwg="lt2">Lembar 04: Denah Lantai 2 & Kursi Cantilever</button>
+          <button class="subnav-btn" data-dwg="tampak">Lembar 05: Tampak & Potongan</button>
+        </div>
+
+        <!-- Sheet 01: Masterplan 75 x 18 m -->
+        <div class="arch-sheet" id="sheet-master">
+          <div class="sheet-kop">
+            <div class="kop-left">
+              <b>PROYEK:</b> PONDOK KEBUN & RESORT TERPADU (75 × 18 M)<br>
+              <b>LOKASI:</b> PAL 13 PONTIANAK, KALIMANTAN BARAT
+            </div>
+            <div class="kop-center">
+              <h3>MASTERPLAN KAWASAN TOTAL 75 × 18 M</h3>
+              <span>SKALA 1 : 200 | STATUS: PERENCANAAN TERPADU</span>
+            </div>
+            <div class="kop-right">
+              <b>LEMBAR:</b> ARS-01<br>
+              <b>TANGGAL:</b> AGUSTUS 2026
+            </div>
+          </div>
+
+          <div class="cad-frame">
+            <svg viewBox="0 0 1000 340" class="cad-svg">
+              <defs>
+                <pattern id="cadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#334155" stroke-width="0.5"/>
+                </pattern>
+              </defs>
+              <rect width="1000" height="340" fill="#0f172a"/>
+              <rect width="1000" height="340" fill="url(#cadGrid)"/>
+
+              <!-- Outer Boundary 75x18m -> 900x240px -->
+              <rect x="50" y="45" width="900" height="240" fill="#1e293b" stroke="#0284c7" stroke-width="2"/>
+
+              <!-- Area Depan: Resort 20x18m -> 240px -->
+              <rect x="50" y="45" width="240" height="240" fill="#1e293b" stroke="#64748b" stroke-dasharray="4,4" stroke-width="1.5"/>
+              <rect x="70" y="65" width="130" height="110" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="135" y="115" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle">VILLA RESORT MEWAH</text>
+              <text x="135" y="130" fill="#94a3b8" font-size="9" text-anchor="middle">(20 × 18 m — Area Depan)</text>
+              <!-- Pool -->
+              <rect x="70" y="190" width="130" height="75" fill="#0369a1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="135" y="232" fill="#38bdf8" font-size="10" font-weight="600" text-anchor="middle">KOLAM RENANG (8 × 4 m)</text>
+              <!-- Carport -->
+              <rect x="210" y="65" width="65" height="200" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+              <text x="242" y="165" fill="#64748b" font-size="9" text-anchor="middle" transform="rotate(-90 242 165)">CARPORT & TAMAN DEPAN</text>
+
+              <!-- Area Tengah: Kebun Buah 30x18m -> 360px -->
+              <rect x="290" y="45" width="360" height="240" fill="#1e293b" stroke="#16a34a" stroke-dasharray="4,4" stroke-width="1.5"/>
+              <g fill="#166534" stroke="#22c55e" stroke-width="1">
+                <circle cx="340" cy="95" r="20"/>
+                <circle cx="410" cy="95" r="20"/>
+                <circle cx="480" cy="95" r="20"/>
+                <circle cx="550" cy="95" r="20"/>
+                <circle cx="615" cy="95" r="20"/>
+                <circle cx="340" cy="235" r="20"/>
+                <circle cx="410" cy="235" r="20"/>
+                <circle cx="480" cy="235" r="20"/>
+                <circle cx="550" cy="235" r="20"/>
+                <circle cx="615" cy="235" r="20"/>
+              </g>
+              <!-- Spine Path -->
+              <rect x="290" y="153" width="360" height="24" fill="#334155" stroke="#64748b" stroke-width="1"/>
+              <text x="470" y="169" fill="#f8fafc" font-size="10" font-weight="600" text-anchor="middle">JALUR UTAMA 1.2 m</text>
+              <text x="470" y="125" fill="#4ade80" font-size="12" font-weight="700" text-anchor="middle">AREA TENGAH: KEBUN BUAH PRODUKTIF (30 × 18 m)</text>
+              <text x="470" y="200" fill="#86efac" font-size="9" text-anchor="middle">Mangga, Jambu Kristal, Jeruk Siam Pontianak, Alpukat</text>
+
+              <!-- Area Belakang: Pondok & Kebun 25x18m -> 300px -->
+              <rect x="650" y="45" width="300" height="240" fill="#1e293b" stroke="#0284c7" stroke-width="2"/>
+              <!-- Pondok 5x6m -->
+              <rect x="800" y="65" width="120" height="90" fill="#334155" stroke="#f8fafc" stroke-width="2"/>
+              <text x="860" y="105" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">PONDOK KEBUN</text>
+              <text x="860" y="120" fill="#94a3b8" font-size="9" text-anchor="middle">5.0 × 6.0 m (2 Lantai)</text>
+              <!-- Cantilever Seat -->
+              <rect x="770" y="125" width="30" height="25" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="785" y="120" fill="#38bdf8" font-size="7" font-weight="700" text-anchor="middle">KURSI CANTILEVER</text>
+
+              <!-- Greenhouse 4x6m -->
+              <rect x="670" y="65" width="90" height="65" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="715" y="102" fill="#38bdf8" font-size="9" font-weight="600" text-anchor="middle">GREENHOUSE 4×6</text>
+
+              <!-- Kolam Ikan 3x4m -->
+              <rect x="670" y="140" width="70" height="50" fill="#0369a1" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1.5"/>
+              <text x="705" y="168" fill="#38bdf8" font-size="8" font-weight="600" text-anchor="middle">KOLAM IKAN</text>
+
+              <!-- Bed Sayur -->
+              <g fill="#14532d" stroke="#22c55e" stroke-width="1">
+                <rect x="760" y="200" width="50" height="15"/>
+                <rect x="820" y="200" width="50" height="15"/>
+                <rect x="880" y="200" width="50" height="15"/>
+                <rect x="760" y="222" width="50" height="15"/>
+                <rect x="820" y="222" width="50" height="15"/>
+                <rect x="880" y="222" width="50" height="15"/>
+                <rect x="760" y="244" width="50" height="15"/>
+                <rect x="820" y="244" width="50" height="15"/>
+                <rect x="880" y="244" width="50" height="15"/>
+              </g>
+              <text x="835" y="275" fill="#86efac" font-size="8" font-weight="600" text-anchor="middle">10 RAISED BED SAYUR (1 × 4 m)</text>
+
+              <!-- Utilitas -->
+              <circle cx="930" cy="85" r="10" fill="#0284c7"/>
+              <text x="930" y="88" fill="#ffffff" font-size="6" text-anchor="middle">TANDON</text>
+              <rect x="920" y="170" width="20" height="20" fill="#334155" stroke="#64748b"/>
+              <text x="930" y="183" fill="#ffffff" font-size="5" text-anchor="middle">KOMPOS</text>
+              <rect x="920" y="200" width="20" height="20" fill="#334155" stroke="#64748b"/>
+              <text x="930" y="213" fill="#ffffff" font-size="5" text-anchor="middle">TUNGKU</text>
+
+              <!-- Dimension Annotations -->
+              <line x1="50" y1="305" x2="290" y2="305" stroke="#94a3b8" stroke-width="1"/>
+              <text x="170" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">20.0 m (Area Depan)</text>
+
+              <line x1="290" y1="305" x2="650" y2="305" stroke="#94a3b8" stroke-width="1"/>
+              <text x="470" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">30.0 m (Area Tengah)</text>
+
+              <line x1="650" y1="305" x2="950" y2="305" stroke="#94a3b8" stroke-width="1"/>
+              <text x="800" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">25.0 m (Area Belakang - Des 2026)</text>
+
+              <!-- Total Dimension -->
+              <line x1="50" y1="25" x2="950" y2="25" stroke="#0284c7" stroke-width="1.5"/>
+              <text x="500" y="20" fill="#0284c7" font-size="11" font-weight="700" text-anchor="middle">PANJANG TOTAL = 75.0 M | LEBAR = 18.0 M</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Sheet 02: Site Plan Pondok & Kebun (25 x 18 m) -->
+        <div class="arch-sheet" id="sheet-phase1" style="display: none;">
+          <div class="sheet-kop">
+            <div class="kop-left">
+              <b>PROYEK:</b> PONDOK KEBUN & MASTERPLAN KAWASAN<br>
+              <b>LOKASI:</b> PAL 13 PONTIANAK, KALBAR
+            </div>
+            <div class="kop-center">
+              <h3>SITE PLAN DETAIL AREA PONDOK KEBUN (25 × 18 M)</h3>
+              <span>SKALA 1 : 100 | TARGET MULAI: DESEMBER 2026</span>
+            </div>
+            <div class="kop-right">
+              <b>LEMBAR:</b> ARS-02<br>
+              <b>TANGGAL:</b> AGUSTUS 2026
+            </div>
+          </div>
+
+          <div class="cad-frame">
+            <svg viewBox="0 0 800 550" class="cad-svg">
+              <rect width="800" height="550" fill="#0f172a"/>
+              <rect width="800" height="550" fill="url(#cadGrid)"/>
+
+              <rect x="50" y="50" width="700" height="450" fill="#1e293b" stroke="#0284c7" stroke-width="2"/>
+
+              <!-- Main spine path 1.2m -->
+              <rect x="360" y="50" width="50" height="450" fill="#334155" stroke="#64748b" stroke-width="1"/>
+              <text x="385" y="275" fill="#f8fafc" font-size="11" font-weight="600" text-anchor="middle" transform="rotate(-90 385 275)">JALUR UTAMA (L = 1.2 m)</text>
+
+              <!-- Greenhouse 4x6m -->
+              <rect x="80" y="70" width="240" height="150" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <text x="200" y="140" fill="#38bdf8" font-size="13" font-weight="700" text-anchor="middle">GREENHOUSE (4.0 × 6.0 m)</text>
+              <text x="200" y="160" fill="#94a3b8" font-size="10" text-anchor="middle">Rangka Baja Ringan • UV 14% • Insect Net 50 Mesh</text>
+
+              <!-- Kolam Ikan 3x4m -->
+              <rect x="80" y="240" width="180" height="130" fill="#0369a1" fill-opacity="0.3" stroke="#0ea5e9" stroke-width="2"/>
+              <text x="170" y="300" fill="#38bdf8" font-size="12" font-weight="700" text-anchor="middle">KOLAM IKAN TERPAL (3.0 × 4.0 m)</text>
+              <text x="170" y="320" fill="#94a3b8" font-size="10" text-anchor="middle">Sistem Bioflok & Integrasi Pupuk Sayur</text>
+
+              <!-- Trellis 20m -->
+              <rect x="80" y="390" width="260" height="30" fill="#14532d" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <text x="210" y="410" fill="#4ade80" font-size="11" font-weight="600" text-anchor="middle">TRELLIS KACANG & TOMAT RAMBAT (20 m)</text>
+
+              <!-- Pondok 5x6m -->
+              <rect x="440" y="70" width="220" height="180" fill="#334155" stroke="#f8fafc" stroke-width="2.5"/>
+              <text x="550" y="150" fill="#ffffff" font-size="15" font-weight="700" text-anchor="middle">PONDOK KEBUN 2 LANTAI</text>
+              <text x="550" y="175" fill="#94a3b8" font-size="12" text-anchor="middle">Ukuran 5.0 × 6.0 m</text>
+
+              <!-- Cantilever Seat Menjorok -->
+              <rect x="400" y="190" width="40" height="50" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+              <text x="420" y="180" fill="#38bdf8" font-size="9" font-weight="700" text-anchor="middle">KURSI MENJOROK (1.5×0.8m)</text>
+
+              <!-- Tangga Luar -->
+              <rect x="660" y="70" width="30" height="120" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <text x="675" y="130" fill="#94a3b8" font-size="9" text-anchor="middle" transform="rotate(90 675 130)">TANGGA LUAR</text>
+
+              <!-- 10 Bed Sayur Modular -->
+              <g fill="#14532d" stroke="#22c55e" stroke-width="1.5">
+                <rect x="440" y="270" width="90" height="35"/>
+                <rect x="545" y="270" width="90" height="35"/>
+                <rect x="440" y="320" width="90" height="35"/>
+                <rect x="545" y="320" width="90" height="35"/>
+                <rect x="440" y="370" width="90" height="35"/>
+                <rect x="545" y="370" width="90" height="35"/>
+                <rect x="440" y="420" width="90" height="35"/>
+                <rect x="545" y="420" width="90" height="35"/>
+              </g>
+              <text x="537" y="480" fill="#86efac" font-size="11" font-weight="600" text-anchor="middle">MODULAR RAISED BED (1.0 × 4.0 m) — Bayam, Selada, Cabai</text>
+
+              <!-- Utilitas -->
+              <circle cx="700" cy="220" r="20" fill="#0284c7"/>
+              <text x="700" y="224" fill="#ffffff" font-size="8" font-weight="700" text-anchor="middle">TANDON 2KL</text>
+              <rect x="670" y="320" width="60" height="40" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+              <text x="700" y="345" fill="#f8fafc" font-size="8" font-weight="600" text-anchor="middle">KOMPOSTER 3 BAK</text>
+              <rect x="670" y="375" width="60" height="40" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+              <text x="700" y="398" fill="#f8fafc" font-size="8" font-weight="600" text-anchor="middle">TUNGKU BEBAS ASAP</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Sheet 03: Denah Lantai 1 (5 x 6 m) -->
+        <div class="arch-sheet" id="sheet-lt1" style="display: none;">
+          <div class="sheet-kop">
+            <div class="kop-left">
+              <b>PROYEK:</b> PONDOK KEBUN 5 × 6 M<br>
+              <b>LOKASI:</b> PAL 13 PONTIANAK
+            </div>
+            <div class="kop-center">
+              <h3>DENAH LANTAI 1 (ELEVASI +0.40 M) — DAPUR & HUB KERJA</h3>
+              <span>SKALA 1 : 50 | SEMI-TERBUKA & DUAL-SINK SYSTEM</span>
+            </div>
+            <div class="kop-right">
+              <b>LEMBAR:</b> ARS-03<br>
+              <b>TANGGAL:</b> AGUSTUS 2026
+            </div>
+          </div>
+
+          <div class="cad-frame">
+            <svg viewBox="0 0 750 600" class="cad-svg">
+              <rect width="750" height="600" fill="#0f172a"/>
+              <rect width="750" height="600" fill="url(#cadGrid)"/>
+
+              <rect x="120" y="80" width="500" height="440" fill="#1e293b" stroke="#f8fafc" stroke-width="3"/>
+
+              <!-- Grid Pillars (6 columns) -->
+              <g fill="#0284c7" stroke="#ffffff" stroke-width="1">
+                <rect x="120" y="80" width="20" height="20"/>
+                <rect x="360" y="80" width="20" height="20"/>
+                <rect x="600" y="80" width="20" height="20"/>
+                <rect x="120" y="500" width="20" height="20"/>
+                <rect x="360" y="500" width="20" height="20"/>
+                <rect x="600" y="500" width="20" height="20"/>
+              </g>
+
+              <!-- U-Kitchen Layout -->
+              <path d="M 140 100 L 340 100 L 340 160 L 220 160 L 220 280 L 140 280 Z" fill="#334155" stroke="#0284c7" stroke-width="2"/>
+              <text x="240" y="130" fill="#ffffff" font-size="12" font-weight="700">DAPUR BENTUK U</text>
+              <text x="240" y="148" fill="#94a3b8" font-size="9">Meja Cor Beton & Granit</text>
+
+              <!-- Sink 1: Stainless (Cuci Piring) -->
+              <rect x="150" y="110" width="35" height="25" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>
+              <text x="167" y="126" fill="#000000" font-size="7" font-weight="700" text-anchor="middle">SINK 1</text>
+              <text x="167" y="148" fill="#38bdf8" font-size="8" font-weight="600" text-anchor="middle">Cuci Piring</text>
+
+              <!-- Sink 2: Ceramic Deep Basin (Cuci Daging/Ikan Kotor) -->
+              <rect x="150" y="200" width="40" height="35" fill="#0284c7" stroke="#ffffff" stroke-width="1"/>
+              <text x="170" y="220" fill="#ffffff" font-size="7" font-weight="700" text-anchor="middle">SINK 2</text>
+              <text x="170" y="248" fill="#38bdf8" font-size="8" font-weight="600" text-anchor="middle">Cuci Daging/Ikan</text>
+
+              <!-- Worker Room (2.5 x 2.0 m) -->
+              <rect x="360" y="100" width="240" height="150" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="480" y="165" fill="#f8fafc" font-size="12" font-weight="700" text-anchor="middle">KAMAR KARYAWAN</text>
+              <text x="480" y="185" fill="#94a3b8" font-size="10" text-anchor="middle">2.50 × 2.00 m</text>
+
+              <!-- WC Lt 1 (1.5 x 1.4 m) -->
+              <rect x="360" y="250" width="130" height="110" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="425" y="300" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle">WC LT 1</text>
+              <text x="425" y="318" fill="#94a3b8" font-size="9" text-anchor="middle">1.5 × 1.4 m</text>
+
+              <!-- Gudang Alat (1.8 x 1.0 m) -->
+              <rect x="490" y="250" width="110" height="110" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="545" y="295" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">GUDANG ALAT</text>
+              <text x="545" y="312" fill="#94a3b8" font-size="9" text-anchor="middle">1.8 × 1.0 m</text>
+
+              <!-- Gudang Stok (1.2 x 1.0 m) -->
+              <rect x="140" y="300" width="100" height="100" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="190" y="345" fill="#f8fafc" font-size="10" font-weight="700" text-anchor="middle">GUDANG STOK</text>
+              <text x="190" y="362" fill="#94a3b8" font-size="9" text-anchor="middle">1.2 × 1.0 m</text>
+
+              <!-- Dining table -->
+              <rect x="260" y="360" width="180" height="110" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="350" y="415" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">MEJA MAKAN & DISKUSI</text>
+              <text x="350" y="435" fill="#94a3b8" font-size="10" text-anchor="middle">Semi-Terbuka Menghadap Kebun</text>
+
+              <!-- External Stairs -->
+              <rect x="625" y="80" width="45" height="280" fill="#334155" stroke="#0284c7" stroke-width="2"/>
+              <text x="647" y="220" fill="#ffffff" font-size="11" font-weight="700" text-anchor="middle" transform="rotate(90 647 220)">TANGGA LUAR KE LT 2</text>
+
+              <!-- Dimension annotations -->
+              <text x="370" y="60" fill="#0284c7" font-size="12" font-weight="700" text-anchor="middle">LEBAR = 5.00 METER</text>
+              <text x="70" y="300" fill="#0284c7" font-size="12" font-weight="700" text-anchor="middle" transform="rotate(-90 70 300)">PANJANG = 6.00 METER</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Sheet 04: Denah Lantai 2 & Kursi Cantilever -->
+        <div class="arch-sheet" id="sheet-lt2" style="display: none;">
+          <div class="sheet-kop">
+            <div class="kop-left">
+              <b>PROYEK:</b> PONDOK KEBUN 5 × 6 M<br>
+              <b>LOKASI:</b> PAL 13 PONTIANAK
+            </div>
+            <div class="kop-center">
+              <h3>DENAH LANTAI 2 (ELEVASI +3.60 M) — KAMAR UTAMA & BALKON</h3>
+              <span>SKALA 1 : 50 | KABIN KAYU & KURSI CANTILEVER MENJOROK</span>
+            </div>
+            <div class="kop-right">
+              <b>LEMBAR:</b> ARS-04<br>
+              <b>TANGGAL:</b> AGUSTUS 2026
+            </div>
+          </div>
+
+          <div class="cad-frame">
+            <svg viewBox="0 0 750 600" class="cad-svg">
+              <rect width="750" height="600" fill="#0f172a"/>
+              <rect width="750" height="600" fill="url(#cadGrid)"/>
+
+              <rect x="120" y="80" width="500" height="440" fill="#1e293b" stroke="#f8fafc" stroke-width="3"/>
+
+              <!-- Master Bedroom (3.5 x 4.0 m) -->
+              <rect x="140" y="100" width="320" height="280" fill="#334155" stroke="#f8fafc" stroke-width="2"/>
+              <rect x="160" y="120" width="130" height="110" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+              <text x="225" y="180" fill="#94a3b8" font-size="11" font-weight="600" text-anchor="middle">KING BED</text>
+              <text x="300" y="270" fill="#ffffff" font-size="14" font-weight="700">KAMAR TIDUR UTAMA</text>
+              <text x="300" y="290" fill="#94a3b8" font-size="11">Kaca Geser View Kebun</text>
+
+              <!-- Ensuite WC Indoor (1.5 x 2.0 m) -->
+              <rect x="460" y="100" width="140" height="170" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+              <text x="530" y="180" fill="#ffffff" font-size="12" font-weight="700" text-anchor="middle">WC INDOOR</text>
+              <text x="530" y="200" fill="#94a3b8" font-size="10" text-anchor="middle">Ensuite Kamar Utama</text>
+              <text x="530" y="215" fill="#64748b" font-size="9" text-anchor="middle">Shower + Closet</text>
+
+              <!-- Front Balcony (1.5 x 5.0 m) -->
+              <rect x="140" y="380" width="460" height="120" fill="#334155" stroke="#0284c7" stroke-width="2"/>
+              <text x="370" y="445" fill="#ffffff" font-size="13" font-weight="700" text-anchor="middle">BALKON / TERAS DEPAN (1.5 × 5.0 m)</text>
+              <text x="370" y="465" fill="#94a3b8" font-size="10" text-anchor="middle">Railing Kayu Ulin • View Menghadap Seluruh Kebun</text>
+
+              <!-- KURSI CANTILEVER MENJOROK (1.5 x 0.8 m) -->
+              <rect x="30" y="380" width="110" height="70" fill="#0284c7" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="85" y="415" fill="#ffffff" font-size="10" font-weight="700" text-anchor="middle">KURSI MENJOROK</text>
+              <text x="85" y="432" fill="#e0f2fe" font-size="9" font-weight="600" text-anchor="middle">1.5 × 0.8 m</text>
+              <path d="M 85 440 L 45 440 M 55 435 L 45 440 L 55 445" stroke="#ffffff" stroke-width="1.5" fill="none"/>
+
+              <!-- Door from Stairs -->
+              <rect x="600" y="80" width="60" height="100" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+              <text x="630" y="135" fill="#94a3b8" font-size="9" text-anchor="middle">PINTU MASUK</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Sheet 05: Tampak & Potongan -->
+        <div class="arch-sheet" id="sheet-tampak" style="display: none;">
+          <div class="sheet-kop">
+            <div class="kop-left">
+              <b>PROYEK:</b> PONDOK KEBUN 5 × 6 M<br>
+              <b>LOKASI:</b> PAL 13 PONTIANAK
+            </div>
+            <div class="kop-center">
+              <h3>TAMPAK DEPAN & POTONGAN STRUKTUR (CERUCUK DOLKEN)</h3>
+              <span>SKALA 1 : 50 | STRUKTUR HYBRID BETON & KAYU</span>
+            </div>
+            <div class="kop-right">
+              <b>LEMBAR:</b> ARS-05<br>
+              <b>TANGGAL:</b> AGUSTUS 2026
+            </div>
+          </div>
+
+          <div class="cad-frame">
+            <svg viewBox="0 0 750 480" class="cad-svg">
+              <rect width="750" height="480" fill="#0f172a"/>
+              <rect width="750" height="480" fill="url(#cadGrid)"/>
+
+              <!-- Ground Level Line (Elevasi ±0.00) -->
+              <line x1="50" y1="360" x2="700" y2="360" stroke="#64748b" stroke-width="2"/>
+              <text x="70" y="380" fill="#94a3b8" font-size="10">MUKA TANAH ASLI (±0.00)</text>
+
+              <!-- Cerucuk Galam Pile Group Under Ground (p=4m) -->
+              <g stroke="#64748b" stroke-width="1.5" stroke-dasharray="3,3">
+                <line x1="160" y1="360" x2="160" y2="450"/>
+                <line x1="180" y1="360" x2="180" y2="450"/>
+                <line x1="365" y1="360" x2="365" y2="450"/>
+                <line x1="385" y1="360" x2="385" y2="450"/>
+                <line x1="570" y1="360" x2="570" y2="450"/>
+                <line x1="590" y1="360" x2="590" y2="450"/>
+              </g>
+              <text x="375" y="440" fill="#64748b" font-size="9" text-anchor="middle">CERUCUK KAYU GALAM DIA. 10-12 CM (P = 4 METER)</text>
+
+              <!-- Floor 1 Slab Elevated +0.40m -->
+              <rect x="150" y="335" width="450" height="25" fill="#334155" stroke="#f8fafc" stroke-width="1.5"/>
+              <text x="620" y="350" fill="#38bdf8" font-size="10">ELEV. +0.40 M</text>
+
+              <!-- Columns Floor 1 -->
+              <rect x="160" y="200" width="20" height="135" fill="#0284c7"/>
+              <rect x="365" y="200" width="20" height="135" fill="#0284c7"/>
+              <rect x="570" y="200" width="20" height="135" fill="#0284c7"/>
+
+              <!-- Floor 2 Timber Structure -->
+              <rect x="150" y="185" width="450" height="15" fill="#334155" stroke="#f8fafc" stroke-width="1.5"/>
+              <text x="620" y="195" fill="#38bdf8" font-size="10">ELEV. +3.60 M</text>
+
+              <!-- Floor 2 Wall & Sliding Windows -->
+              <rect x="150" y="90" width="450" height="95" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+              <rect x="200" y="105" width="350" height="80" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+              <text x="375" y="150" fill="#38bdf8" font-size="11" text-anchor="middle">PINTU KACA GESER & BALKON DEPAN</text>
+
+              <!-- Cantilever Seat (Protruding Left) -->
+              <rect x="70" y="185" width="80" height="25" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="70" y1="210" x2="150" y2="280" stroke="#0284c7" stroke-width="2"/>
+              <text x="110" y="175" fill="#38bdf8" font-size="8" font-weight="700" text-anchor="middle">KURSI CANTILEVER (1.5×0.8m)</text>
+
+              <!-- Sloping Roof Structure -->
+              <polygon points="130,85 620,55 625,65 135,95" fill="#334155" stroke="#f8fafc" stroke-width="2"/>
+              <text x="375" y="45" fill="#f8fafc" font-size="11" font-weight="700" text-anchor="middle">ATAP METAL PASIR + INSULASI ALUM FOIL BUBBLE</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: RAB & BOQ ==================== -->
+    <section id="tab-rab" class="tab-pane">
+      <div class="content-container">
+        <div class="rab-header-block">
+          <h2>Rencana Anggaran Biaya (RAB): Pondok Kebun & Kawasan Pertanian</h2>
+          <p>Standar Harga Satuan Pekerjaan (AHSP) Pontianak / Pal 13 Kalimantan Barat (Struktur Cerucuk Galam, Beton Bertulang, Kayu Konstruksi, Utilitas Agro — Rencana Bangun: Desember 2026).</p>
+        </div>
+
+        <div class="rab-table-wrapper">
+          <table class="cad-table">
+            <thead>
+              <tr>
+                <th style="width: 5%">No</th>
+                <th style="width: 50%">Uraian Pekerjaan & Spesifikasi Material</th>
+                <th style="width: 8%">Sat</th>
+                <th style="width: 7%">Vol</th>
+                <th style="width: 15%">Harga Satuan (Rp)</th>
+                <th style="width: 15%">Jumlah Harga (Rp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- A. PONDOK KEBUN -->
+              <tr class="cat-header"><td colspan="6"><b>A. PONDOK KEBUN 5 × 6 m (2 LANTAI)</b></td></tr>
+              <tr><td>1</td><td>Pembersihan lahan, pengukuran, bouwplank & uji daya dukung tanah</td><td>LS</td><td>1</td><td>6.500.000</td><td class="num">6.500.000</td></tr>
+              <tr><td>2</td><td>Pondasi Cerucuk Kayu Galam dia. 10-12 cm (p=4m) + Sloof & Footplate Beton Bertulang K-250</td><td>m²</td><td>30</td><td>826.666</td><td class="num">24.800.000</td></tr>
+              <tr><td>3</td><td>Struktur Kolom, Balok Beton Bertulang Lt 1 & Pelat Lantai 2 Waterproofing</td><td>m²</td><td>30</td><td>1.083.333</td><td class="num">32.500.000</td></tr>
+              <tr><td>4</td><td>Rangka Balok, Tiang & Dinding Kayu Konstruksi Kelas I/II Lantai 2</td><td>m²</td><td>30</td><td>1.133.333</td><td class="num">34.000.000</td></tr>
+              <tr><td>5</td><td>Dinding Panel Kayu Finish Natural + Treatment Anti Rayap + Insulasi Akustik</td><td>m²</td><td>65</td><td>453.846</td><td class="num">29.500.000</td></tr>
+              <tr><td>6</td><td>Penutup Atap Metal Pasir + Rangka Baja Ringan + Aluminium Foil Bubble + Talang</td><td>m²</td><td>48</td><td>504.166</td><td class="num">24.200.000</td></tr>
+              <tr><td>7</td><td>Kusen, Pintu & Jendela Kaca Sliding Aluminium Powder Coated (Kedap Hujan)</td><td>m²</td><td>28</td><td>803.571</td><td class="num">22.500.000</td></tr>
+              <tr><td>8</td><td>Lantai Deck Kayu Ulin Balkon + <b>Kursi Santai Menjorok Cantilever (1.5 × 0.8 m)</b></td><td>LS</td><td>1</td><td>11.800.000</td><td class="num">11.800.000</td></tr>
+              <tr><td>9</td><td>Tangga Luar Struktur Baja WF & Pijakan Kayu Ulin + Handrail Safety</td><td>LS</td><td>1</td><td>14.500.000</td><td class="num">14.500.000</td></tr>
+              <tr><td>10</td><td>Finishing Lantai 1 Polished Concrete, Lantai 2 Vinyl/Kayu, Plafon PVC & Pengecatan</td><td>m²</td><td>65</td><td>400.000</td><td class="num">26.000.000</td></tr>
+              <tr><td>11</td><td>Instalasi Kelistrikan, Titik Lampu LED Warm, Saklar & Panel MCB</td><td>LS</td><td>1</td><td>11.500.000</td><td class="num">11.500.000</td></tr>
+              <tr><td>12</td><td>Instalasi Plumbing Air Bersih, Air Kotor & Venting Saluran Buang</td><td>LS</td><td>1</td><td>9.800.000</td><td class="num">9.800.000</td></tr>
+              <tr><td>13</td><td>Sanitari Lengkap 2 Unit (WC Lt 1 Karyawan & WC Ensuite Kamar Utama + Water Heater)</td><td>Unit</td><td>2</td><td>6.750.000</td><td class="num">13.500.000</td></tr>
+              <tr><td>14</td><td>Kitchen Set U-Shape + Meja Beton Granit + <b>Dual Sink (Piring + Ikan/Daging Kotor)</b></td><td>LS</td><td>1</td><td>16.500.000</td><td class="num">16.500.000</td></tr>
+              <tr><td>15</td><td>Biofilter Septic Tank 1.500 L + Sumur Resapan Standar Lingkungan</td><td>LS</td><td>1</td><td>11.000.000</td><td class="num">11.000.000</td></tr>
+              <tr class="subtotal-row"><td colspan="5"><b>SUBTOTAL A: PONDOK KEBUN 5 × 6 M</b></td><td class="num"><b>Rp 288.100.000</b></td></tr>
+
+              <!-- B. KAWASAN KEBUN -->
+              <tr class="cat-header"><td colspan="6"><b>B. KAWASAN KEBUN, GREENHOUSE, KOLAM & UTILITAS (25 × 18 m)</b></td></tr>
+              <tr><td>1</td><td>Land clearing, cut and fill, perataan tanah & pemadatan jalur kebun</td><td>LS</td><td>1</td><td>8.000.000</td><td class="num">8.000.000</td></tr>
+              <tr><td>2</td><td>Jalur setapak rabat beton/paving (55 m) + drainase keliling anti genang</td><td>m</td><td>55</td><td>300.000</td><td class="num">16.500.000</td></tr>
+              <tr><td>3</td><td>10 Unit Raised Bed Sayur Modular (1 × 4 m) + Media Tanam Organik</td><td>Unit</td><td>10</td><td>1.400.000</td><td class="num">14.000.000</td></tr>
+              <tr><td>4</td><td>Rangka Trellis Vertikal 20 m (Baja Ringan & Netting Tahan Cuaca)</td><td>m</td><td>20</td><td>375.000</td><td class="num">7.500.000</td></tr>
+              <tr><td>5</td><td>Greenhouse Modular 4 × 6 m (Rangka Galvanis, UV 14%, Insect Net 50 Mesh)</td><td>Unit</td><td>1</td><td>22.500.000</td><td class="num">22.500.000</td></tr>
+              <tr><td>6</td><td>Kolam Ikan Terpal Rangka Besi 3 × 4 m + Sistem Bioflok & Aerasi Oksigen</td><td>Unit</td><td>1</td><td>8.500.000</td><td class="num">8.500.000</td></tr>
+              <tr><td>7</td><td>Menara Tandon Besi Siku + 2 Tandon Penguin 1.000 L + Pompa Booster Otomatis</td><td>LS</td><td>1</td><td>14.500.000</td><td class="num">14.500.000</td></tr>
+              <tr><td>8</td><td>Sistem Irigasi Tetes Otomatis (Drip Fertigation) + Timer Solenoid Valve</td><td>LS</td><td>1</td><td>9.500.000</td><td class="num">9.500.000</td></tr>
+              <tr><td>9</td><td>Sistem Rainwater Harvesting (Pemanenan Air Hujan) 2.000 L + Filter</td><td>LS</td><td>1</td><td>8.000.000</td><td class="num">8.000.000</td></tr>
+              <tr><td>10</td><td>Komposter 3 Bak Aerobik Kayu Ulin + Area Sortasi Panen</td><td>LS</td><td>1</td><td>5.000.000</td><td class="num">5.000.000</td></tr>
+              <tr><td>11</td><td><b>Tungku Pembakaran Sampah Siklon Bebas Asap (Smokeless Incinerator Unit)</b></td><td>Unit</td><td>1</td><td>7.500.000</td><td class="num">7.500.000</td></tr>
+              <tr><td>12</td><td>Penerangan Solar Cell Otomatis Jalur Kebun & Floodlight Sensor Gerak</td><td>LS</td><td>1</td><td>6.500.000</td><td class="num">6.500.000</td></tr>
+              <tr><td>13</td><td>Pagar Keliling BRC / Woodplank + Pintu Gerbang Akses Utama Kebun</td><td>LS</td><td>1</td><td>15.000.000</td><td class="num">15.000.000</td></tr>
+              <tr><td>14</td><td>Bibit Awal Sayuran Unggul, Pupuk Kompos Organik Matang & Mulsa</td><td>LS</td><td>1</td><td>6.000.000</td><td class="num">6.000.000</td></tr>
+              <tr><td>15</td><td>Paket Alat Kerja Pertanian Lengkap (Gerobak, Sprayer, Cangkul, APD)</td><td>LS</td><td>1</td><td>3.500.000</td><td class="num">3.500.000</td></tr>
+              <tr class="subtotal-row"><td colspan="5"><b>SUBTOTAL B: KAWASAN KEBUN & UTILITAS</b></td><td class="num"><b>Rp 152.500.000</b></td></tr>
+            </tbody>
+          </table>
+
+          <div class="summary-rekap-box">
+            <div class="rekap-row"><span>Total Biaya Langsung Konstruksi (A + B)</span><span class="num">Rp 440.600.000</span></div>
+            <div class="rekap-row"><span>Jasa Perencanaan Gambar Kerja & Pengawasan Berkala (3%)</span><span class="num">Rp 13.218.000</span></div>
+            <div class="rekap-row"><span>Cadangan Tak Terduga / Contingency Buffer (7%)</span><span class="num">Rp 30.842.000</span></div>
+            <div class="rekap-row total-highlight"><span>ESTIMASI TOTAL ANGGARAN (DESEMBER 2026)</span><span class="num">Rp 484.660.000</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: SPESIFIKASI TEKNIS ==================== -->
+    <section id="tab-specs" class="tab-pane">
+      <div class="content-container">
+        <div class="specs-doc">
+          <h2>Spesifikasi Teknis & Pedoman Konstruksi (Pal 13 Pontianak)</h2>
+          
+          <div class="spec-section">
+            <h3>1. Pondasi & Struktur Tanah Pal 13 Pontianak</h3>
+            <ul>
+              <li><b>Cerucuk Galam</b>: Kayu galam diameter 10-12 cm panjang 4-6 meter ditancap dengan jarak as-ke-as 30-40 cm di bawah setiap poer plat kolom.</li>
+              <li><b>Elevasi Lantai (+0.40 m)</b>: Lantai 1 dinaikkan dari permukaan tanah asli guna mencegah intrusi air limpasan hujan ekstrem.</li>
+              <li><b>Beton K-250</b>: Sloof, kolom, dan balok menggunakan mutu beton K-250 dengan campuran aditif waterproofing integral.</li>
+            </ul>
+          </div>
+
+          <div class="spec-section">
+            <h3>2. Sistem Dapur Dual-Sink & Sanitasi</h3>
+            <ul>
+              <li><b>Sink 1 (Stainless Steel)</b>: Khusus untuk mencuci piring, sendok, gelas, dan wadah saji bersih.</li>
+              <li><b>Sink 2 (Bak Keramik Dalam)</b>: Khusus untuk membersihkan bahan mentah kotor (ikan segar, daging basah, sayuran berlumpur langsung dari kebun) sehingga tidak mengontaminasi area dapur bersih.</li>
+              <li><b>Grease Trap & Biofilter</b>: Dilengkapi perangkap lemak sebelum masuk ke instalasi pengolahan air limbah biofilter 1.500 L.</li>
+            </ul>
+          </div>
+
+          <div class="spec-section">
+            <h3>3. Pengelolaan Sampah & Tungku Bebas Asap (Zero Smoke)</h3>
+            <ul>
+              <li><b>Komposter 3 Bak Aerobik</b>: Memproses sampah organik dan sisa daun kebun menjadi kompos matang dalam 21-30 hari.</li>
+              <li><b>Smokeless Cyclone Incinerator</b>: Ruang bakar ganda dengan sistem siklon penangkap abu dan cerobong 4 meter berpenyaring air (water mist) agar asap pembakaran sampah kering tidak mencemari udara sekitar.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: RENDER VISUAL ==================== -->
+    <section id="tab-gallery" class="tab-pane">
+      <div class="content-container">
+        <div class="gallery-clean-grid">
+          <div class="render-item">
+            <img src="assets/pondok_kebun_3d_render_1787150605692.jpg" alt="Pondok Kebun 2 Lantai">
+            <div class="render-caption">
+              <b>Pondok Kebun 5 × 6 m & Kebun Sayur (Rencana Bangun: Desember 2026)</b>
+              <p>Struktur semi-terbuka lantai 1, kabin kayu lantai 2, greenhouse, kolam ikan, dan kursi cantilever menjorok di lantai 2.</p>
+            </div>
+          </div>
+          <div class="render-item">
+            <img src="assets/pondok_interior_mama_view_1787150637608.jpg" alt="Kamar Utama & Kursi Cantilever">
+            <div class="render-caption">
+              <b>Kamar Tidur Utama & Kursi Cantilever (1.5 × 0.8 m)</b>
+              <p>Suasana hangat kayu jati dengan daybed santai menjorok ke arah kiri dengan pemandangan panoramic menghadap kebun.</p>
+            </div>
+          </div>
+          <div class="render-item">
+            <img src="assets/resort_villa_phase3_render_1787150666704.jpg" alt="Villa Resort Mewah">
+            <div class="render-caption">
+              <b>Villa Resort Tropis Mewah (Area Depan 20 × 18 m)</b>
+              <p>Villa mewah dengan swimming pool privat dan sunken lounge menghadap akses jalan utama.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Three.js Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
